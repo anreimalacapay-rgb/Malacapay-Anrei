@@ -1,0 +1,90 @@
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --grey: #666;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Work Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2 { font-family: var(--serif); font-weight: 400; }
+h2 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1; margin-bottom: 1.5rem; }
+section { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--ink); }
+.nav-name { font-family: var(--serif); font-size: 1.4rem; text-decoration: none; }
+.nav nav { display: flex; gap: 1.2rem; font-size: .95rem; }
+.nav nav a { text-decoration: none; }
+.nav nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Hero: the name is the drawing */
+.hero { padding-top: 4rem; padding-bottom: 3rem; }
+.hero h1 { font-size: clamp(5rem, 24vw, 15rem); line-height: .82; letter-spacing: -.03em; }
+.hero-line { margin-top: 2rem; font-size: 1.15rem; max-width: 30ch; }
+
+/* About */
+.about { display: grid; gap: 2rem; align-items: center; border-top: 1px solid var(--ink); }
+@media (min-width: 760px) { .about { grid-template-columns: 1fr 1.3fr; gap: 4rem; } }
+.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+.about-text p { max-width: 60ch; margin-bottom: 1rem; font-size: 1.05rem; }
+
+/* Work */
+.work { border-top: 1px solid var(--ink); }
+.hint { color: var(--grey); margin: -.5rem 0 2rem; }
+.grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; filter: grayscale(1) contrast(1.1); border: 1px solid var(--ink); transition: transform .25s; }
+.grid a:hover img { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--ink); }
+figcaption { margin-top: .6rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+figcaption span { color: var(--grey); }
+
+/* Achievements: inverted for contrast */
+.achievements { max-width: none; background: var(--ink); color: var(--paper); }
+.achievements h2, .achievements ul { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.achievements ul { list-style: none; }
+.achievements li { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--paper); font-size: 1.15rem; }
+.achievements li:last-child { border-bottom: 1px solid var(--paper); }
+.year { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+
+/* Contact */
+.contact p { margin-bottom: 1rem; }
+.big-link { display: inline-block; font-family: var(--serif); font-size: clamp(1.6rem, 6vw, 3rem); text-underline-offset: 6px; word-break: break-all; }
+.social { margin-top: 1.5rem; display: flex; gap: 1.5rem; }
+footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--ink); font-size: .9rem; color: var(--grey); }
+
+/* Lightbox (CSS only) */
+.lightbox { display: none; position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .94); place-items: center; padding: 3.5rem 1rem 1rem; }
+.lightbox:target { display: grid; }
+.lightbox img { max-width: 100%; max-height: 100%; filter: grayscale(1); }
+.close { position: absolute; top: 1rem; right: 1rem; color: var(--paper); font-size: 1rem; }
+.close:focus-visible { outline-color: var(--paper); }
+
+/* Skills */
+.skills { border-top: 1px solid var(--ink); }
+.skill-grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.skill { padding: 2rem 1.5rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transition: background .25s, color .25s; }
+.skill h3 { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; line-height: 1.1; margin-bottom: .5rem; }
+.skill:hover { background: var(--ink); color: var(--paper); }
+
+/* Projects */
+.projects { border-top: 1px solid var(--ink); }
+.project-list { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.project { padding: 2rem 1.75rem; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.project h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: .8rem; }
+.project p { max-width: 45ch; }
+.tags { margin-top: 1.2rem; font-weight: 500; text-decoration: underline; text-underline-offset: 5px; }
+
+/* Contact list and button */
+.contact-list { list-style: none; margin: 2rem 0; max-width: 640px; }
+.contact-list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 0; border-top: 1px solid var(--ink); }
+.contact-list li:last-child { border-bottom: 1px solid var(--ink); }
+.contact-list span { color: var(--grey); }
+.btn { display: inline-block; padding: .9rem 1.8rem; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--grey); transition: transform .2s, box-shadow .2s; }
+.btn:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--grey); }
+.btn:focus-visible { outline-offset: 6px; }
+@media (max-width: 600px) { .nav nav { gap: .5rem .9rem; font-size: .88rem; } }
